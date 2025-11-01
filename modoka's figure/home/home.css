@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&display=swap');
+
+/* --- 1. LAYOUT GERAL E BODY --- */
+body {
+    background: #0F0021; /* Cor de fundo escura (bom) */
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+
+    /* OBRIGATÓRIO: Liga o layout flex */
+    display: flex;
+    flex-wrap: wrap; 
+}
+
+/* --- 2. HEADER (FAIXA ROSA) --- */
+.Perfil {
+    background: rgb(159, 0, 77);  
+    display: flex;
+    align-items: center;
+    width: 100%; /* Ocupa a linha inteira */
+    padding: 15px; /* Adicionei um padding */
+    box-sizing: border-box; 
+}
+
+
+.Perfil > a > img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.Perfil h2 {
+    font-family: 'IM Fell Great Primer', serif;
+    color: rgb(255, 255, 255);
+    flex-grow: 1;
+    text-align: center;
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: bold;
+}
+
+.Icones-direita {
+    display: flex;
+    gap: 10px;
+    margin-right: 10px;
+}
+
+/* CORRIGIDO: Seletor separado para os ícones */
+.Icones-direita img {
+    width: 67px;
+    height: 40px;
+    cursor: pointer;
+}
+
+
+
+
+
+/* --- 3. BARRA LATERAL (SIDEBAR) --- */
+/* OBRIGATÓRIO: O "CHEFE" */
+.sidebar {
+    width: 300px; /* Largura fixa da barra */
+    padding: 0 10px; /* Espaço nas laterais */
+    box-sizing: border-box; /* Padding não afeta a largura */
+
+    /* A LINHA DIVISÓRIA */
+    border-right: 2px solid white;
+
+    /* OS 3 COMANDOS OBRIGATÓRIOS (para o "Sobre nós" descer) */
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 130px); /* (Altura da tela - altura do header) */
+}
+
+/* Barra de pesquisa */
+.search-container {
+    position: relative;
+    width: 95%; /* Ocupa quase 100% da sidebar */
+    margin: 20px auto 10px auto; /* Espaço (auto centraliza) */
+}
+
+.search-container i {
+    position: absolute;
+    left: 15px; 
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px 10px 10px 40px; 
+    background: transparent;
+    border: 1px solid #666;
+    border-radius: 20px;
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box; 
+}
+
+.search-container input::placeholder {
+    color: #AAA;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+
+
+/* Categorias (Animes, Voca-loid) */
+.category-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    margin-top: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+
+
+.category-title::marker,
+.category-title::-webkit-details-marker {
+    display: none;
+    content: '';
+}
+
+.category-title::after {
+    content: '▼';
+    font-size: 0.8em;
+    color: white;
+    transition: transform 0.2s ease-in-out;
+    margin-left: 8px; 
+}
+
+details[open] > .category-title::after {
+    transform: rotate(180deg);
+}
+
+.category-list {
+    list-style: none;
+    padding-left: 20px;
+    margin: 10px 0 0 0;
+}
+
+.category-list li {
+    margin-bottom: 8px;
+}
+
+.category-list label {
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Filtro de Valor  */
+.valor-filter {
+    width: 95%; 
+    margin: 20px auto 10px auto; 
+}
+
+.valor-filter h3 {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.valor-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1px solid #ffffff; 
+    border-radius: 20px; 
+    margin-bottom: 10px;
+}
+
+.valor-input-wrapper input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 10px 50px 10px 15px;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.valor-input-wrapper input:focus {
+    outline: none;
+}
+
+.valor-input-wrapper input::placeholder {
+    color: #ffffff;
+}
+
+.valor-input-wrapper::after {
+    content: 'R$';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ffffff;
+    font-size: 0.9rem;
+    pointer-events: none; 
+}
+
+/* sobre nós*/
+.sobre-nos {
+    
+    margin-top: auto; 
+    
+    
+    padding: 30px 10px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.sobre-nos:hover {
+    text-decoration: underline;
+    color: rgb(255, 0, 170);
+}
+
+
+
+/* --- 4. GRADE DE PRODUTOS --- */
+
+/* O container que segura todos os cards */
+.product-grid {
+    /* OBRIGATÓRIO: Faz ele ocupar o resto da tela */
+    flex-grow: 1; 
+    
+    /* Espaçamento para não colar na sidebar/header */
+    padding: 25px;
+
+    /* A MÁGICA DA GRADE: */
+    display: grid;
+    /* Isso cria colunas de no mínimo 250px.
+     Se tiver espaço, ele cria mais colunas. É responsivo!
+    */
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 25px; /* O espaço ENTRE os cards */
+
+    align-self: flex-start;
+}
+
+/* O CARD (O CATÁLOGO) */
+.card-produto {
+    background: white; /* 1. Fundo branco */
+    border-radius: 10px;
+    padding: 15px;
+    
+    /* Tira o sublinhado azul do link */
+    text-decoration: none; 
+
+    /* Efeito de "levantar" ao passar o mouse */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-produto:hover {
+    transform: translateY(-5px); /* Sobe um pouquinho */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 2. A IMAGEM (EM CIMA) */
+.card-produto img {
+    width: 100%; /* Ocupa toda a largura do card */
+    
+    /* Dê uma altura fixa para todos os cards ficarem iguais */
+    height: 250px; 
+    
+    /* Garante que a imagem caiba sem distorcer */
+    object-fit: contain; 
+    
+    border-radius: 5px; /* Cantos arredondados na imagem */
+}
+
+/* 3. AS INFORMAÇÕES (EMBAIXO) */
+.card-produto h4 {
+    color: rgb(159, 0, 77); /* Aquele seu rosa */
+    font-size: 1.1rem;
+    margin: 10px 0 5px 0; /* (cima, lados, baixo) */
+}
+
+.card-produto .preco {
+    color: #333; /* Cor do preço */
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 0;
+    
+    /* Alinha o "R$" e o ícone do carrinho */
+    display: flex;
+    justify-content: space-between; /* Joga um para cada lado */
+    align-items: center;
+}
+
+/* Cor do ícone do carrinho */
+.card-produto .preco i {
+    color: rgb(159, 0, 77); 
+}
+
+
+
+/* --- 5. RODAPÉ (FOOTER) --- */
+
+.site-footer {
+    /* O fundo branco e a linha separadora */
+    background: #0F0021;
+    border-top: 2px solid #ffffff; /* A linha que você pediu */
+    
+    padding: 40px 20px; /* Espaçamento interno */
+    width: 100%;
+    box-sizing: border-box; /* Garante que o padding não quebre o layout */
+    margin-top: 50px; /* Um respiro acima do footer */
+}
+
+/* O container que alinha o conteúdo */
+.footer-container {
+    display: flex;
+    justify-content: space-between; /* Espalha as colunas */
+    flex-wrap: wrap; /* Faz quebrar a linha em telas pequenas */
+    gap: 30px; /* Espaço entre as colunas */
+
+    /* ISSO ALINHA O FOOTER COM SEU CONTEÚDO FIXO: */
+    max-width: 1152px; 
+    margin: 0 auto; /* Centraliza */
+}
+
+.footer-column {
+    /* Diz para as colunas dividirem o espaço */
+    flex: 1; 
+    /* Largura mínima para não ficar espremido */
+    min-width: 200px; 
+}
+
+/* Estilo da coluna do Logo */
+.footer-column.logo img {
+    max-width: 300px; /* Ajuste o tamanho do logo */
+}
+
+/* Títulos (Institucional, etc.) */
+.footer-column h4 {
+    font-family: Arial, Helvetica, sans-serif; /* Fonte mais grossa */
+    text-transform: uppercase;
+    color: #ffffff;
+    font-size: 0.9rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Listas de links */
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column li {
+    margin-bottom: 8px;
+}
+
+.footer-column a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.footer-column a:hover {
+    color: rgb(159, 0, 77); /* Seu rosa */
+    text-decoration: underline;
+}
+
+/* Ícones de Atendimento */
+.footer-column p {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espaço entre ícone e texto */
+    color: #ffffff;
+    font-size: 0.9rem;
+    margin: 0 0 10px 0;
+}
+
+/* Ícones de Rede Social e Pagamento */
+.social-icons a,
+.payment-icons i {
+    color: #ffffff;
+    font-size: 28px; /* Tamanho dos ícones */
+    margin-right: 8px;
+}
+
+.payment-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}

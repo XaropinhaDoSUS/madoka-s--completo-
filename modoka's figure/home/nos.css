@@ -1,0 +1,341 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&display=swap');
+
+/* --- 1. LAYOUT GERAL E BODY --- */
+body {
+    background: #0F0021;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+
+    /* FAZ O BODY OCUPAR A TELA TODA E EMPURRAR O FOOTER */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- 2. HEADER (FAIXA ROSA) --- */
+/* (Copiado do seu 'home.css' para esta página funcionar) */
+.Perfil {
+    background: rgb(159, 0, 77);  
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box; 
+}
+
+.Perfil > a > img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.Perfil h2 {
+    font-family: 'IM Fell Great Primer', serif;
+    color: rgb(255, 255, 255);
+    flex-grow: 1;
+    text-align: center;
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: bold;
+}
+
+.Icones-direita {
+    display: flex;
+    gap: 10px;
+    margin-right: 10px;
+}
+
+.Icones-direita img {
+    width: 67px; /* (Você tinha mudado isso) */
+    height: 40px;
+    cursor: pointer;
+}
+
+/* --- 3. CONTEÚDO "QUEM SOMOS" --- */
+
+/* O container principal do "recheio" */
+.quem-somos-container {
+    flex-grow: 2; /* Ocupa todo o espaço vertical disponível */
+    max-width: 1152px; /* Limita a largura centralizada */
+    width: 100%;
+    margin: 0 auto;
+    color: white;
+    box-sizing: border-box; /* Garante que o padding não quebre o max-width */
+}
+
+/* --- Bloco 1: A "CAPA" (Quem Somos + Boneca) --- */
+.info-bloco {
+    /* (Altura da tela - altura do seu header rosa) */
+    min-height: calc(100vh - 130px); 
+
+    display: flex;
+    align-items: center; 
+    gap: 40px; 
+    padding: 0 20px; /* Espaço nas laterais */
+    box-sizing: border-box;
+}
+
+/* IMAGEM: Ocupa mais espaço agora */
+.info-imagem {
+    flex: 10; 
+}
+.info-imagem img {
+    width: 100%;
+}
+
+/* TEXTO: Menos espaço */
+.info-texto {
+    flex:8; 
+}
+
+.info-texto h2 {
+    font-family: 'IM Fell Great Primer', serif;
+    color: rgb(159, 0, 77); 
+    font-size: 3rem; 
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.info-texto p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #DDD;
+}
+
+/* --- Bloco 2: PARCEIROS (Com Rolagem Lateral) --- */
+.parceiros-bloco {
+    padding: 40px 0; 
+    background: #0F0021; 
+}
+
+.parceiros-bloco h2 {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: left; 
+}
+
+/* O container que faz a rolagem lateral */
+.parceiros-scroller {
+    overflow-x: auto; /* PERMITE A ROLAGEM HORIZONTAL */
+    white-space: nowrap; 
+    padding: 90px 0;
+    
+    /* Esconde a barra de rolagem */
+    -ms-overflow-style: none;  
+    scrollbar-width: none; 
+}
+.parceiros-scroller::-webkit-scrollbar {
+    display: none; 
+}
+
+/* O container dos logos (dentro do scroller) */
+.parceiros-logos-container {
+    display: inline-flex; 
+    justify-content: flex-start; 
+    align-items: center;
+    gap: 90px; 
+    padding: 0 20px; 
+}
+
+/* O CÍRCULO PRETO DO PATROCINADOR */
+.logo-parceiro {
+    flex-shrink: 0; /* IMPEDE o item de encolher */
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.logo-parceiro:hover {
+    transform: scale(1.05);
+}
+
+/* A IMAGEM DO LOGO DENTRO DO CÍRCULO */
+.logo-parceiro img {
+    width: 300%;
+    height: 100%;
+    object-fit: contain; 
+}
+
+
+/* --- 5. RODAPÉ (FOOTER) --- */
+/* (Copiado da sua home para esta página ter também) */
+.site-footer {
+    background: white;
+    border-top: 2px solid #eee; 
+    padding: 40px 20px; 
+    width: 100%;
+    box-sizing: border-box; 
+    margin-top: 50px; 
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between; 
+    flex-wrap: wrap; 
+    gap: 30px; 
+    max-width: 1152px; 
+    margin: 0 auto; 
+}
+
+.footer-column {
+    flex: 1; 
+    min-width: 200px; 
+}
+
+.footer-column.logo img {
+    max-width: 180px; 
+}
+
+.footer-column h4 {
+    font-family: Arial, Helvetica, sans-serif; 
+    text-transform: uppercase;
+    color: #333;
+    font-size: 0.9rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column li {
+    margin-bottom: 8px;
+}
+
+.footer-column a {
+    text-decoration: none;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.footer-column a:hover {
+    color: rgb(159, 0, 77); 
+    text-decoration: underline;
+}
+
+.footer-column p {
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    color: #555;
+    font-size: 0.9rem;
+    margin: 0 0 10px 0;
+}
+
+.social-icons a,
+.payment-icons i {
+    color: #333;
+    font-size: 28px; 
+    margin-right: 8px;
+}
+
+.payment-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.site-footer {
+    /* O fundo branco e a linha separadora */
+    background: #0F0021;
+    border-top: 2px solid #ffffff; /* A linha que você pediu */
+    
+    padding: 40px 20px; /* Espaçamento interno */
+    width: 100%;
+    box-sizing: border-box; /* Garante que o padding não quebre o layout */
+    margin-top: 50px; /* Um respiro acima do footer */
+}
+
+/* O container que alinha o conteúdo */
+.footer-container {
+    display: flex;
+    justify-content: space-between; /* Espalha as colunas */
+    flex-wrap: wrap; /* Faz quebrar a linha em telas pequenas */
+    gap: 30px; /* Espaço entre as colunas */
+
+    /* ISSO ALINHA O FOOTER COM SEU CONTEÚDO FIXO: */
+    max-width: 1152px; 
+    margin: 0 auto; /* Centraliza */
+}
+
+.footer-column {
+    /* Diz para as colunas dividirem o espaço */
+    flex: 1; 
+    /* Largura mínima para não ficar espremido */
+    min-width: 200px; 
+}
+
+/* Estilo da coluna do Logo */
+.footer-column.logo img {
+    max-width: 300px; /* Ajuste o tamanho do logo */
+}
+
+/* Títulos (Institucional, etc.) */
+.footer-column h4 {
+    font-family: Arial, Helvetica, sans-serif; /* Fonte mais grossa */
+    text-transform: uppercase;
+    color: #ffffff;
+    font-size: 0.9rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Listas de links */
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column li {
+    margin-bottom: 8px;
+}
+
+.footer-column a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.footer-column a:hover {
+    color: rgb(159, 0, 77); /* Seu rosa */
+    text-decoration: underline;
+}
+
+/* Ícones de Atendimento */
+.footer-column p {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espaço entre ícone e texto */
+    color: #ffffff;
+    font-size: 0.9rem;
+    margin: 0 0 10px 0;
+}
+
+/* Ícones de Rede Social e Pagamento */
+.social-icons a,
+.payment-icons i {
+    color: #ffffff;
+    font-size: 28px; /* Tamanho dos ícones */
+    margin-right: 8px;
+}
+
+.payment-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
